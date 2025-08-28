@@ -1,0 +1,268 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cal+Sans&display=swap");
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Cal+Sans&family=Flow+Circular&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Define your custom theme variables here */
+  --color-primary: #1da1f2;
+  --color-dark-900: #1d1c1d;
+  --color-dark-800: #131116;
+  --color-dark-700: #2a282e;
+  --color-dark-600: #191b1e;
+  --color-dark: #18161b;
+  --color-gray-800: #313035;
+  --color-gray-700: #cbcccd;
+  --font-base: "Poppins", sans-serif;
+  --default-font-family: "Poppins", sans-serif;
+  /* Add more customizations as needed */
+}
+
+.overflow-y-display::-webkit-scrollbar {
+  @apply hidden;
+}
+
+* {
+  @apply border-[#afababb0] dark:border-[#35373B];
+}
+
+.font-sans {
+  font-family: "Poppins", sans-serif;
+}
+
+.font-ui-sans {
+  font-family: "Poppins", sans-serif;
+}
+
+.font-cal-sans {
+  font-family: "Poppins", sans-serif;
+}
+
+.hidden-scrollbar::-webkit-scrollbar {
+  @apply hidden;
+}
+
+/* .scrollbar {
+  padding-right: 0 !important;
+  scrollbar-gutter: unset;
+}
+
+.scrollbar::-webkit-scrollbar {
+  width: 10px;
+  scrollbar-gutter: unset;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background-color: #797c7e;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #5e5e5e;
+} */
+
+.scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+  border-radius: 2px;
+  @apply rounded-[2px] dark:bg-[#797c7e50] bg-[#797c7e67]
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+  background: #797c7e;
+  border-radius: 7px;
+}
+
+@keyframes wave {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.wave-animation {
+  animation: wave 1.5s ease-in-out infinite;
+}
+
+.wave-delay-1 {
+  animation-delay: 0s;
+}
+
+.wave-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.wave-delay-3 {
+  animation-delay: 0.4s;
+}
+
+.react-datepicker .dark-calendar {
+  font-family: "Cal Sans", sans-serif;
+}
+
+.react-datepicker__day-name {
+  @apply dark:!bg-[#1A1D21] bg-white !m-0 !mt-4 font-bold !text-xs !p-3 md:!p-[18px] !w-10 md:!w-12 text-dark-900 dark:!text-[#d1d2d3];
+}
+
+.react-datepicker__day {
+  @apply dark:!bg-[#1A1D21] bg-white !m-0 !text-xs hover:!rounded-none border !p-3 md:!p-[15px] !w-10 md:!w-12 text-dark-900 dark:!text-[#d1d2d3];
+}
+
+.react-datepicker__day--selected {
+  @apply border border-[#1264a3] dark:!text-[#1264a3] outline-none !rounded-none;
+}
+
+.react-datepicker__header,
+.react-datepicker__month-container,
+.react-datepicker__month {
+  @apply dark:!bg-[#1A1D21] bg-white text-dark-900 dark:text-white !border-none;
+}
+
+.react-datepicker__week .react-datepicker__day--outside-month {
+  visibility: hidden;
+}
+
+.react-datepicker__day--keyboard-selected {
+  @apply !bg-transparent !rounded-none;
+}
+
+.react-datepicker__header .react-datepicker__current-month,
+.react-datepicker__day-names div {
+  @apply text-dark-900 dark:text-white;
+}
+
+.react-datepicker {
+  border: none !important;
+}
+
+.react-datepicker__header {
+  @apply max-w-[300px] !bg-white dark:!bg-[#1A1D21];
+}
+
+.faded-day {
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.remove-z-index {
+  @apply z-1;
+}
+
+.react-datepicker__navigation-icon::before {
+  @apply !h-[13px] !w-[14px] !text-4xl;
+}
+
+.react-datepicker__navigation--next {
+  @apply md:!right-12 right-8;
+}
+
+.react-datepicker__navigation--previous {
+  @apply md:!left-12 left-8;
+}
+
+.groupstatus:hover .tooltip {
+  display: block;
+}
+
+.cross-hover-effect {
+  @apply duration-300 rounded-sm hover:bg-[#0000000a] dark:hover:bg-[#ffffff1c] p-[2px];
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.index-one {
+  @apply z-1;
+}
+
+.index-mins-one {
+  @apply z-0;
+}
+
+@keyframes scalePulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.pulse-scale {
+  animation: scalePulse 2s ease-in-out infinite;
+}
+
+.three-dot-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 13px;
+  padding: 1px;
+  border-radius: 4px;
+  gap: 2px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  background-color: #6b7280;
+  /* Tailwind's gray-500 */
+  border-radius: 50%;
+  opacity: 0;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.dot-1 {
+  animation-delay: 0s;
+}
+
+.dot-2 {
+  animation-delay: 0.2s;
+}
+
+.dot-3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+.false-threads {
+  @apply p-0
+}
+
+.msg-cancel {
+  @apply flex items-center gap-1 border px-4 cursor-pointer dark:bg-[#1280C4] hover:bg-dark-900 hover:text-white duration-300 py-2 rounded-md font-bold text-dark-900 dark:text-white text-sm dark:hover:bg-white dark:hover:text-dark-900 text-nowrap
+}

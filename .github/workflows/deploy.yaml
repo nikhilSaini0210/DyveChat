@@ -1,0 +1,34 @@
+name: Deploy to Chat Frontend
+
+on:
+  push:
+    branches:
+      - development
+
+jobs:
+  deploy_to_chat_frontend_dev:
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Install SSH Pass
+      run: sudo apt-get install sshpass -y
+
+    - name: SSH and Deploy
+      env:
+        SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+        SERVER_IP: ${{ secrets.SERVER_IP }}
+        SSH_USER: ${{ secrets.SSH_USER }}
+      run: |
+        BUILD_ID=${{ github.sha }}
+        sshpass -p "$SSH_PASSWORD" ssh -o StrictHostKeyChecking=no $SSH_USER@$SERVER_IP "
+          cd /opt/chat-frontend && \
+          git pull origin development && \
+          docker build -t chat-frontend:$BUILD_ID . && \
+          docker rm -f chat-frontend || true && \
+          docker run -itd --name chat-frontend --restart=always -p 5173:5173 chat-frontend:$BUILD_ID && \
+          echo 'Deployment successful'
+        " || echo 'Deployment failed'
